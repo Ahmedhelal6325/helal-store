@@ -9,13 +9,22 @@ interface ProductCardProps {
   category: string;
   specs: string;
   inStock: boolean;
+  image?: string;
 }
 
-const ProductCard = ({ name, price, category, specs, inStock }: ProductCardProps) => {
+const ProductCard = ({ name, price, category, specs, inStock, image }: ProductCardProps) => {
   return (
     <Card className="group overflow-hidden transition-all hover:shadow-elevated">
       <div className="aspect-square overflow-hidden bg-muted">
-        <div className="h-full w-full bg-gradient-to-br from-muted to-muted-foreground/10 transition-transform group-hover:scale-105" />
+        {image ? (
+          <img
+            src={image}
+            alt={name}
+            className="h-full w-full object-cover transition-transform group-hover:scale-105"
+          />
+        ) : (
+          <div className="h-full w-full bg-gradient-to-br from-muted to-muted-foreground/10 transition-transform group-hover:scale-105" />
+        )}
       </div>
       <CardContent className="p-4">
         <Badge variant="secondary" className="mb-2">
